@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Usuarios{% endblock %}
+{% block content %}
+<h1>Usuarios</h1>
+<a class="btn btn-primario" href="{{ url_for('usuarios.nuevo') }}">Nuevo usuario</a>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Correo</th>
+      <th>Teléfono</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for usuario in usuarios %}
+    <tr>
+      <td data-label="ID">{{ usuario.usuario_id }}</td>
+      <td data-label="Nombre">{{ usuario.nombre }} {{ usuario.apellido }}</td>
+      <td data-label="Correo">{{ usuario.correo }}</td>
+      <td data-label="Teléfono">{{ usuario.telefono or '—' }}</td>
+      <td data-label="Acciones">
+        <a class="btn btn-primario" href="{{ url_for('usuarios.editar', usuario_id=usuario.usuario_id) }}">Editar</a>
+        <form method="post" action="{{ url_for('usuarios.eliminar', usuario_id=usuario.usuario_id) }}" style="display:inline;">
+          <button class="btn btn-peligro" type="submit">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No hay usuarios registrados.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

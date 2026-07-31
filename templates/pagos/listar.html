@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Pagos{% endblock %}
+{% block content %}
+<h1>Pagos</h1>
+<a class="btn btn-primario" href="{{ url_for('pagos.nuevo') }}">Nuevo pago</a>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Reservación</th>
+      <th>Monto</th>
+      <th>Método</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for pago in pagos %}
+    <tr>
+      <td data-label="ID">{{ pago.pago_id }}</td>
+      <td data-label="Reservación">{{ pago.reservacion_id }}</td>
+      <td data-label="Monto">${{ pago.monto }}</td>
+      <td data-label="Método">{{ pago.metodo_pago }}</td>
+      <td data-label="Estado">{{ pago.estado }}</td>
+      <td data-label="Acciones">
+        <a class="btn btn-primario" href="{{ url_for('pagos.editar', pago_id=pago.pago_id) }}">Editar</a>
+        <form method="post" action="{{ url_for('pagos.eliminar', pago_id=pago.pago_id) }}" style="display:inline;">
+          <button class="btn btn-peligro" type="submit">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No hay pagos registrados.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

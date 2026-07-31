@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}{% if reservacion %}Editar reservación{% else %}Nueva reservación{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if reservacion %}Editar reservación{% else %}Nueva reservación{% endif %}</h1>
+<form method="post">
+  <label>Usuario</label>
+  <select name="usuario_id">
+    {% for usuario in usuarios %}
+      <option value="{{ usuario.usuario_id }}" {% if reservacion and reservacion.usuario_id == usuario.usuario_id %}selected{% endif %}>{{ usuario.nombre }} {{ usuario.apellido }}</option>
+    {% endfor %}
+  </select>
+  <label>Habitación</label>
+  <select name="habitacion_id">
+    {% for habitacion in habitaciones %}
+      <option value="{{ habitacion.habitacion_id }}" {% if reservacion and reservacion.habitacion_id == habitacion.habitacion_id %}selected{% endif %}>{{ habitacion.numero }} - {{ habitacion.tipo }}</option>
+    {% endfor %}
+  </select>
+  <label>Fecha de entrada</label>
+  <input type="date" name="fecha_entrada" value="{{ reservacion.fecha_entrada if reservacion else '' }}" required>
+  <label>Fecha de salida</label>
+  <input type="date" name="fecha_salida" value="{{ reservacion.fecha_salida if reservacion else '' }}" required>
+  <label>Estado</label>
+  <select name="estado">
+    <option value="pendiente" {% if reservacion and reservacion.estado == 'pendiente' %}selected{% endif %}>Pendiente</option>
+    <option value="confirmada" {% if reservacion and reservacion.estado == 'confirmada' %}selected{% endif %}>Confirmada</option>
+    <option value="cancelada" {% if reservacion and reservacion.estado == 'cancelada' %}selected{% endif %}>Cancelada</option>
+  </select>
+  <button class="btn btn-primario" type="submit">Guardar</button>
+  <a class="btn" href="{{ url_for('reservaciones.listar') }}">Cancelar</a>
+</form>
+{% endblock %}

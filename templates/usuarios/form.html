@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{% if usuario %}Editar usuario{% else %}Nuevo usuario{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if usuario %}Editar usuario{% else %}Nuevo usuario{% endif %}</h1>
+<form method="post">
+  <label>Nombre</label>
+  <input name="nombre" value="{{ usuario.nombre if usuario else '' }}" required>
+  <label>Apellido</label>
+  <input name="apellido" value="{{ usuario.apellido if usuario else '' }}" required>
+  <label>Correo</label>
+  <input type="email" name="correo" value="{{ usuario.correo if usuario else '' }}" required>
+  <label>Teléfono</label>
+  <input name="telefono" value="{{ usuario.telefono if usuario else '' }}">
+  <label>Contraseña</label>
+  <input name="contrasena_hash" value="{{ usuario.contrasena_hash if usuario else '' }}" required>
+  <button class="btn btn-primario" type="submit">Guardar</button>
+  <a class="btn" href="{{ url_for('usuarios.listar') }}">Cancelar</a>
+</form>
+{% endblock %}

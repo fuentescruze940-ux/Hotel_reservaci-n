@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Reservaciones{% endblock %}
+{% block content %}
+<h1>Reservaciones</h1>
+<a class="btn btn-primario" href="{{ url_for('reservaciones.nuevo') }}">Nueva reservación</a>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Usuario</th>
+      <th>Habitación</th>
+      <th>Entrada</th>
+      <th>Salida</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for reservacion in reservaciones %}
+    <tr>
+      <td data-label="ID">{{ reservacion.reservacion_id }}</td>
+      <td data-label="Usuario">{{ reservacion.usuario.nombre }} {{ reservacion.usuario.apellido }}</td>
+      <td data-label="Habitación">{{ reservacion.habitacion.numero }}</td>
+      <td data-label="Entrada">{{ reservacion.fecha_entrada }}</td>
+      <td data-label="Salida">{{ reservacion.fecha_salida }}</td>
+      <td data-label="Estado">{{ reservacion.estado }}</td>
+      <td data-label="Acciones">
+        <a class="btn btn-primario" href="{{ url_for('reservaciones.editar', reservacion_id=reservacion.reservacion_id) }}">Editar</a>
+        <form method="post" action="{{ url_for('reservaciones.eliminar', reservacion_id=reservacion.reservacion_id) }}" style="display:inline;">
+          <button class="btn btn-peligro" type="submit">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">No hay reservaciones registradas.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

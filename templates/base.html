@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hotel{% endblock %} - Sistema de Gestión Hotelera</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+    <header class="sitio-header">
+        <nav class="sitio-nav">
+            <a href="{{ url_for('usuarios.listar') }}" class="nav-logo">Hotel</a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('usuarios.listar') }}">Usuarios</a></li>
+                <li><a href="{{ url_for('habitaciones.listar') }}">Habitaciones</a></li>
+                <li><a href="{{ url_for('reservaciones.listar') }}">Reservaciones</a></li>
+                <li><a href="{{ url_for('pagos.listar') }}">Pagos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenido-principal">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="sitio-footer">
+        <p>&copy; 2026 Sistema de Gestión Hotelera</p>
+    </footer>
+
+</body>
+</html>

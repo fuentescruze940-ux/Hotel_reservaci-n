@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Habitaciones{% endblock %}
+{% block content %}
+<h1>Habitaciones</h1>
+<a class="btn btn-primario" href="{{ url_for('habitaciones.nuevo') }}">Nueva habitación</a>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Número</th>
+      <th>Tipo</th>
+      <th>Capacidad</th>
+      <th>Precio</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for habitacion in habitaciones %}
+    <tr>
+      <td data-label="ID">{{ habitacion.habitacion_id }}</td>
+      <td data-label="Número">{{ habitacion.numero }}</td>
+      <td data-label="Tipo">{{ habitacion.tipo }}</td>
+      <td data-label="Capacidad">{{ habitacion.capacidad }}</td>
+      <td data-label="Precio">${{ habitacion.precio_noche }}</td>
+      <td data-label="Estado">{{ habitacion.estado }}</td>
+      <td data-label="Acciones">
+        <a class="btn btn-primario" href="{{ url_for('habitaciones.editar', habitacion_id=habitacion.habitacion_id) }}">Editar</a>
+        <form method="post" action="{{ url_for('habitaciones.eliminar', habitacion_id=habitacion.habitacion_id) }}" style="display:inline;">
+          <button class="btn btn-peligro" type="submit">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">No hay habitaciones registradas.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
