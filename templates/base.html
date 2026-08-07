@@ -28,5 +28,18 @@
         <p>&copy; 2026 Sistema de Gestión Hotelera</p>
     </footer>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const forms = document.querySelectorAll('form.confirm-delete');
+            forms.forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    const confirmed = confirm('¿Estás seguro de que deseas eliminar este registro?');
+                    if (!confirmed) {
+                        event.preventDefault();
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>

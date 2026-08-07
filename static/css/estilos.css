@@ -152,7 +152,7 @@ input, select, textarea {
     color: #ffffff;
     text-align: center;
     padding: 1rem;
-    margin-top: 2rem;
+    margin-top: auto;
 }
 
 /* ===== Responsivo ===== */

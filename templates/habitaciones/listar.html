@@ -26,7 +26,7 @@
       <td data-label="Estado">{{ habitacion.estado }}</td>
       <td data-label="Acciones">
         <a class="btn btn-primario" href="{{ url_for('habitaciones.editar', habitacion_id=habitacion.habitacion_id) }}">Editar</a>
-        <form method="post" action="{{ url_for('habitaciones.eliminar', habitacion_id=habitacion.habitacion_id) }}" style="display:inline;" onsubmit="return confirm('¿Estás seguro de que deseas eliminar esta habitación?');">
+        <form method="post" action="{{ url_for('habitaciones.eliminar', habitacion_id=habitacion.habitacion_id) }}" class="confirm-delete" style="display:inline;">
           <button class="btn btn-peligro" type="submit">Eliminar</button>
         </form>
       </td>
