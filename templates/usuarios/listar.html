@@ -22,7 +22,7 @@
       <td data-label="Teléfono">{{ usuario.telefono or '—' }}</td>
       <td data-label="Acciones">
         <a class="btn btn-primario" href="{{ url_for('usuarios.editar', usuario_id=usuario.usuario_id) }}">Editar</a>
-        <form method="post" action="{{ url_for('usuarios.eliminar', usuario_id=usuario.usuario_id) }}" style="display:inline;">
+        <form method="post" action="{{ url_for('usuarios.eliminar', usuario_id=usuario.usuario_id) }}" style="display:inline;" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este usuario?');">
           <button class="btn btn-peligro" type="submit">Eliminar</button>
         </form>
       </td>
