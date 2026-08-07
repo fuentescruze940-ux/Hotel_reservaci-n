@@ -4,7 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Hotel{% endblock %} - Sistema de Gestión Hotelera</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css', v='3') }}">
+    <style>
+        html, body {
+            min-height: 100%;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .contenido-principal {
+            flex: 1;
+        }
+        .sitio-footer {
+            margin-top: auto;
+        }
+    </style>
 </head>
 <body>
 
